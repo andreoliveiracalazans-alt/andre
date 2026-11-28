@@ -35,328 +35,7 @@
 }
 </script>
 
-<style>
-/* ==========================================================================
-   André Calazans — Cálculos trabalhistas no PJe-Calc
-   Identidade: formulário contínuo zebrado (papel de cálculo) + verde-livro-razão
-   ========================================================================== */
-:root{
-  --papel:#F4F6F3;
-  --branco:#FFFFFF;
-  --tinta:#17201D;
-  --grafite:#55615C;
-  --linha:#D3DCD7;
-  --verde:#1F5C46;
-  --verde-hover:#17493A;
-  --verde-escuro:#133A2D;
-  --faixa:#E2EDE1;
-  --lapis:#B23A2E;
-
-  --sans:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  --max:1200px;
-  --pad:clamp(1.25rem, 4vw, 2.5rem);
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--papel);color:var(--tinta);
-  font-family:var(--sans);font-size:1.0625rem;line-height:1.6;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
-img{max-width:100%;display:block}
-a{color:inherit}
-p{margin:0 0 1rem}
-ul{margin:0;padding:0;list-style:none}
-
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-
-h1,h2,h3{margin:0;font-family:var(--sans);color:var(--tinta)}
-h1{
-  font-size:clamp(2.15rem, 4.7vw, 3.65rem);
-  font-stretch:80%;font-weight:720;line-height:1.04;letter-spacing:-0.018em;
-  max-width:17ch;
-}
-h2{
-  font-size:clamp(1.75rem, 3.3vw, 2.6rem);
-  font-stretch:84%;font-weight:680;line-height:1.1;letter-spacing:-0.012em;
-  max-width:22ch;
-}
-h3{font-size:1.3rem;font-stretch:90%;font-weight:650;line-height:1.25}
-
-.lede{font-size:clamp(1.08rem, 1.6vw, 1.22rem);color:#2E3A36;max-width:56ch;line-height:1.55}
-.muted{color:var(--grafite)}
-
-/* ---------- seções ---------- */
-main > section{padding:clamp(4rem, 9vw, 7rem) 0;scroll-margin-top:72px}
-main > section + section{border-top:1px solid var(--linha)}
-.sec-head{display:grid;gap:1.1rem;margin-bottom:clamp(2.25rem, 5vw, 3.5rem)}
-.sec-head p{margin:0}
-
-/* ---------- botões ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
-  font-family:var(--sans);font-weight:620;font-size:1rem;line-height:1.2;
-  padding:.95rem 1.45rem;border-radius:6px;border:1.5px solid transparent;
-  text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease;
-}
-.btn svg{width:20px;height:20px;flex-shrink:0}
-.btn-primary{background:var(--verde);color:var(--branco)}
-.btn-primary:hover{background:var(--verde-hover)}
-.btn-outline{background:transparent;color:var(--tinta);border-color:var(--tinta)}
-.btn-outline:hover{background:var(--tinta);color:var(--branco)}
-.btn-sm{font-size:.95rem;padding:.7rem 1.1rem}
-
-/* ---------- cabeçalho ---------- */
-.topo{
-  position:sticky;top:0;z-index:40;
-  background:rgba(244,246,243,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);
-  border-bottom:1px solid var(--linha);
-}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:68px}
-.marca{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
-.marca strong{font-stretch:82%;font-weight:720;font-size:1.22rem;letter-spacing:-.01em}
-.marca span{font-size:.8rem;color:var(--grafite);margin-top:.15rem}
-.menu{display:flex;gap:1.9rem;font-size:.95rem}
-.menu a{text-decoration:none;color:#2E3A36}
-.menu a:hover{color:var(--verde);text-decoration:underline;text-underline-offset:4px}
-
-/* ---------- hero ---------- */
-.hero{padding-top:clamp(3rem, 7vw, 5.5rem)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(2.5rem, 6vw, 5rem);align-items:center}
-.hero h1{margin-bottom:1.5rem}
-.hero .acoes{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
-.hero .direto{margin-top:1.1rem;font-size:.95rem;color:var(--grafite)}
-.hero .direto a{color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap}
-.hero .direto a:hover{text-decoration:underline}
-.fatos{
-  display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:1.25rem;
-  margin-top:clamp(2.25rem, 5vw, 3.25rem);padding-top:1.5rem;border-top:1px solid var(--linha);
-}
-.fatos li{font-size:.95rem;color:var(--grafite);line-height:1.4}
-.fatos strong{display:block;color:var(--tinta);font-stretch:85%;font-weight:680;font-size:1.12rem;margin-bottom:.2rem}
-
-/* ---------- formulário contínuo (elemento-assinatura) ---------- */
-.folha{margin:0;position:relative}
-.formulario{
-  --lh:22px;--furo:24px;
-  position:relative;
-  padding:var(--lh) calc(var(--furo) + 16px);
-  font-family:var(--mono);font-size:12.5px;line-height:var(--lh);color:#1E2A26;
-  background:
-    repeating-linear-gradient(to bottom,
-      var(--faixa) 0, var(--faixa) calc(var(--lh) * 2),
-      #FBFCFA calc(var(--lh) * 2), #FBFCFA calc(var(--lh) * 4));
-  box-shadow:0 1px 0 rgba(23,32,29,.06), 0 18px 40px -18px rgba(23,32,29,.35);
-  transform:rotate(-.6deg);
-}
-/* furos de tracionamento e serrilha nas margens */
-.formulario::before,.formulario::after{
-  content:"";position:absolute;top:0;bottom:0;width:var(--furo);
-  background-image:radial-gradient(circle at 50% 50%, var(--papel) 0 4.5px, rgba(23,32,29,.18) 5px, transparent 5.6px);
-  background-size:var(--furo) var(--lh);background-repeat:repeat-y;background-color:#FBFCFA;
-}
-.formulario::before{left:0;border-right:1px dashed #B9C6BF}
-.formulario::after{right:0;border-left:1px dashed #B9C6BF}
-
-.formulario .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;height:var(--lh);white-space:nowrap}
-.formulario .ln span:first-child{overflow:hidden;text-overflow:ellipsis}
-.formulario .ln span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.formulario .cab{font-weight:600;letter-spacing:.04em}
-.formulario .sub{color:#56645E}
-.formulario .forte{font-weight:600}
-.formulario .total{font-weight:600;font-size:13.5px}
-.formulario .regua{height:var(--lh);position:relative}
-.formulario .regua::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #7C8B85}
-.formulario .regua.dupla::after{border-top:3px double #3E4B46;top:calc(50% - 1px)}
-
-.conferido{
-  position:absolute;right:calc(var(--furo) + 6px);bottom:calc(var(--lh) * 2.35);
-  display:flex;align-items:center;gap:.3rem;color:var(--lapis);
-  font-family:var(--sans);font-style:italic;font-weight:600;font-size:.86rem;
-  transform:rotate(-7deg);transform-origin:right center;pointer-events:none;
-}
-.conferido svg{width:30px;height:26px;overflow:visible}
-.conferido path{fill:none;stroke:var(--lapis);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-
-.folha figcaption{margin-top:1.1rem;font-size:.85rem;color:var(--grafite);text-align:center}
-
-/* impressão linha a linha (único momento animado da página) */
-@media (prefers-reduced-motion: no-preference){
-  .js .formulario .ln, .js .formulario .regua{animation:imprime .16s steps(6, end) backwards;animation-delay:calc(220ms + var(--i, 0) * 85ms)}
-  .js .conferido{animation:surge .2s ease-out backwards;animation-delay:calc(220ms + 21 * 85ms)}
-  .js .conferido path{stroke-dasharray:60;animation:risca .45s ease-out backwards;animation-delay:calc(260ms + 21 * 85ms)}
-}
-@keyframes imprime{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes surge{from{opacity:0}to{opacity:1}}
-@keyframes risca{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-
-/* ---------- por que importa ---------- */
-.fases{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem)}
-.fase{border-top:3px solid var(--verde);padding-top:1.35rem}
-.fase h3{margin-bottom:.8rem}
-.fase p{color:#2E3A36;max-width:58ch}
-.base{font-size:.88rem;color:var(--grafite);margin:0;line-height:1.5}
-.base b{color:var(--verde);font-weight:650}
-
-/* ---------- serviços ---------- */
-.servicos{border-top:1px solid var(--tinta)}
-.servico{
-  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem, 5vw, 4rem);
-  padding:clamp(2rem, 4.5vw, 3rem) 0;border-bottom:1px solid var(--linha);
-}
-.servico h3{font-size:clamp(1.35rem, 2.2vw, 1.65rem);font-stretch:84%;font-weight:690;margin-bottom:.55rem}
-.servico .quando{color:var(--grafite);font-size:.95rem;margin:0}
-.servico .desc{color:#2E3A36;margin-bottom:1.25rem}
-.recebe-titulo{font-weight:650;font-size:.95rem;margin-bottom:.6rem}
-.recebe{display:grid;gap:.5rem;margin-bottom:1.6rem}
-.recebe li{position:relative;padding-left:1.75rem;color:#2E3A36;line-height:1.45}
-.recebe li::before{
-  content:"";position:absolute;left:0;top:.18em;width:1.05rem;height:1.05rem;border-radius:3px;
-  background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l2.9 2.9 6-6.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
-}
-.aviso-prazo{
-  display:block;border-left:3px solid var(--lapis);background:var(--branco);
-  padding:.75rem 1rem;margin:-.4rem 0 1.5rem;font-size:.95rem;color:#2E3A36;
-}
-.aviso-prazo strong{color:var(--lapis)}
-
-/* ---------- quem faz ---------- */
-.quem{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(2rem, 6vw, 5rem);align-items:start}
-.quem .retrato{position:sticky;top:96px}
-.retrato{margin:0;background:var(--branco);border:1px solid var(--linha);padding:12px}
-.retrato img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
-.retrato figcaption{padding:.85rem .25rem .2rem;font-size:.9rem;color:var(--grafite);line-height:1.4}
-.retrato figcaption strong{display:block;color:var(--tinta);font-size:1rem}
-.quem h2{margin-bottom:1.5rem}
-.quem .texto p{color:#2E3A36;max-width:60ch}
-.compromissos{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--linha)}
-.compromissos h3{font-size:1.08rem;margin-bottom:.35rem}
-.compromissos p{font-size:.97rem;color:var(--grafite);margin:0}
-
-/* ---------- como funciona (sequência real) ---------- */
-.etapas{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:clamp(1.25rem, 3vw, 2rem);counter-reset:etapa}
-.etapa{position:relative;padding-top:4.1rem}
-.etapa::before{
-  counter-increment:etapa;content:counter(etapa);
-  position:absolute;top:0;left:0;width:3rem;height:3rem;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--branco);border:1.5px solid var(--verde);color:var(--verde);
-  font-weight:700;font-stretch:85%;font-size:1.25rem;z-index:1;
-}
-.etapa:not(:last-child)::after{
-  content:"";position:absolute;top:1.5rem;left:3.6rem;right:-1rem;border-top:1.5px solid var(--linha);
-}
-.etapa h3{font-size:1.12rem;margin-bottom:.45rem}
-.etapa p{font-size:.97rem;color:#2E3A36;margin:0}
-
-/* ---------- dúvidas ---------- */
-.faq{max-width:860px}
-.faq details{border-bottom:1px solid var(--linha)}
-.faq details:first-child{border-top:1px solid var(--linha)}
-.faq summary{
-  cursor:pointer;list-style:none;padding:1.3rem 0;
-  display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;
-  font-weight:620;font-size:1.1rem;line-height:1.4;
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{
-  content:"";flex-shrink:0;width:1.5rem;height:1.5rem;margin-top:.05rem;border-radius:50%;
-  border:1.5px solid var(--verde);
-  background:
-    linear-gradient(var(--verde),var(--verde)) center/10px 1.5px no-repeat,
-    linear-gradient(var(--verde),var(--verde)) center/1.5px 10px no-repeat;
-}
-.faq details[open] summary::after{background:linear-gradient(var(--verde),var(--verde)) center/10px 1.5px no-repeat}
-.faq summary:hover{color:var(--verde)}
-.faq .resp{padding:0 0 1.5rem;max-width:68ch}
-.faq .resp p{color:#2E3A36}
-.faq .resp p:last-child{margin-bottom:0}
-
-/* ---------- contato ---------- */
-.contato-painel{
-  background:var(--verde-escuro);color:#E7F0EA;border-radius:4px;
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem, 5vw, 4rem);
-  padding:clamp(2.25rem, 6vw, 4.5rem);
-}
-.contato-painel h2{color:var(--branco);margin-bottom:1rem}
-.contato-painel p{color:#C9DCCF;max-width:48ch}
-.numero{
-  display:inline-block;margin:1.4rem 0 1.75rem;text-decoration:none;color:var(--branco);
-  font-stretch:72%;font-weight:700;font-size:clamp(2.4rem, 6.2vw, 4.4rem);line-height:1;letter-spacing:-.01em;
-  font-variant-numeric:tabular-nums;border-bottom:2px solid rgba(255,255,255,.25);padding-bottom:.35rem;
-}
-.numero:hover{border-bottom-color:var(--branco)}
-.btn-claro{background:var(--branco);color:var(--verde-escuro)}
-.btn-claro:hover{background:#DDEBE1}
-.dados{display:grid;gap:1.35rem;align-content:start;margin:0}
-.dados div{border-top:1px solid rgba(255,255,255,.18);padding-top:1rem}
-.dados dt{font-size:.85rem;color:#9FBDAB}
-.dados dd{margin:.2rem 0 0;color:var(--branco);font-size:1.02rem;line-height:1.45}
-
-/* ---------- rodapé ---------- */
-.rodape{border-top:1px solid var(--linha);padding:2.5rem 0 3rem;font-size:.88rem;color:var(--grafite)}
-.rodape .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem 3rem}
-.rodape p{margin:0 0 .5rem}
-.rodape a{color:var(--tinta)}
-
-/* ---------- WhatsApp flutuante ---------- */
-.wa-flutuante{
-  position:fixed;right:1.25rem;bottom:1.25rem;z-index:50;
-  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:var(--verde);color:var(--branco);box-shadow:0 8px 24px -6px rgba(19,58,45,.55);
-}
-.wa-flutuante:hover{background:var(--verde-hover)}
-.wa-flutuante svg{width:28px;height:28px}
-
-/* ---------- acessibilidade ---------- */
-a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var(--verde);outline-offset:3px;border-radius:4px}
-.contato-painel a:focus-visible{outline-color:var(--branco)}
-.pular{position:absolute;left:-9999px;top:0;background:var(--tinta);color:var(--branco);padding:.6rem 1rem;z-index:100}
-.pular:focus{left:1rem;top:1rem}
-
-/* ---------- responsivo ---------- */
-@media (max-width: 1020px){
-  .menu{display:none}
-}
-@media (max-width: 920px){
-  .hero-grid{grid-template-columns:1fr}
-  .folha{max-width:520px;width:100%;margin:0 auto}
-  .fases{grid-template-columns:1fr}
-  .servico{grid-template-columns:1fr;gap:1rem}
-  .quem{grid-template-columns:1fr}
-  .retrato{max-width:360px}
-  .quem .retrato{position:static}
-  .etapas{grid-template-columns:1fr 1fr;row-gap:2.5rem}
-  .etapa:nth-child(2)::after{display:none}
-  .contato-painel{grid-template-columns:1fr}
-  .rodape .wrap{grid-template-columns:1fr}
-}
-@media (max-width: 600px){
-  body{font-size:1rem}
-  .topo .btn{padding:.6rem .85rem;font-size:.88rem}
-  .marca span{display:none}
-  .fatos{grid-template-columns:1fr;gap:.9rem}
-  .hero .acoes .btn{width:100%}
-  .formulario{--lh:20px;--furo:18px;font-size:10.8px;padding-left:calc(var(--furo) + 10px);padding-right:calc(var(--furo) + 10px);transform:none}
-  .formulario .total{font-size:11.6px}
-  .conferido{font-size:.78rem}
-  .compromissos{grid-template-columns:1fr}
-  .etapas{grid-template-columns:1fr;row-gap:2rem}
-  .etapa{padding-top:0;padding-left:4.1rem;min-height:3rem}
-  .etapa::after{display:none}
-  .wa-flutuante{width:54px;height:54px;right:1rem;bottom:1rem}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *{transition:none !important;animation:none !important}
-}
-@media print{
-  .topo,.wa-flutuante{display:none}
-}
-</style>
+<link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -369,12 +48,17 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
       <strong>André Calazans</strong>
       <span>Cálculos trabalhistas no PJe-Calc</span>
     </a>
-    <nav class="menu" aria-label="Seções da página">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
       <a href="#importancia">Por que importa</a>
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Quem faz</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="conteudos/">Conteúdos</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="https://wa.me/5521987609110?text=Ol%C3%A1%2C%20Andr%C3%A9.%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20c%C3%A1lculo%20trabalhista%20no%20PJe-Calc." target="_blank" rel="noopener">Pedir orçamento</a>
   </div>
@@ -397,6 +81,10 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
           <a class="btn btn-outline" href="#servicos">Ver os serviços</a>
         </div>
         <p class="direto">Atendimento direto com André Calazans, OAB/RJ 171.150, pelo <a href="https://wa.me/5521987609110" target="_blank" rel="noopener">(21) 98760-9110</a>.</p>
+        <p class="pagamento">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+          <span><strong>Parcele em até 12x sem juros</strong> no cartão de crédito, ou pague à vista no Pix.</span>
+        </p>
 
         <ul class="fatos">
           <li><strong>16 anos</strong>de advocacia trabalhista</li>
@@ -600,8 +288,8 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
           <p>Pelo WhatsApp: o número do processo ou a minuta da inicial, a decisão a liquidar, se houver, e a data-limite.</p>
         </li>
         <li class="etapa">
-          <h3>Você recebe o orçamento</h3>
-          <p>Depois de analisar o material, informo por escrito o valor e o prazo de entrega. Nada começa sem a sua aprovação.</p>
+          <h3>Orçamento e pagamento</h3>
+          <p>Depois de analisar o material, informo por escrito o valor e o prazo de entrega. Aprovado, você paga pelo link enviado no WhatsApp: Pix ou cartão em até 12x sem juros.</p>
         </li>
         <li class="etapa">
           <h3>Elaboração no PJe-Calc</h3>
@@ -674,6 +362,14 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
         </details>
 
         <details>
+          <summary>Posso parcelar o pagamento?</summary>
+          <div class="resp">
+            <p>Sim. O pagamento pode ser feito à vista no Pix ou no cartão de crédito em até 12 vezes sem juros, por um link de pagamento seguro enviado pelo WhatsApp junto com o orçamento aprovado.</p>
+            <p>O parcelamento permite encaixar o custo do cálculo no fluxo de caixa do escritório, o que faz diferença quando os honorários só serão recebidos ao final do processo.</p>
+          </div>
+        </details>
+
+        <details>
           <summary>Os documentos do meu cliente ficam protegidos?</summary>
           <div class="resp">
             <p>Sim. Como advogado, estou sujeito ao sigilo profissional. Documentos e informações do processo são usados exclusivamente para o cálculo contratado.</p>
@@ -682,6 +378,12 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
       </div>
     </div>
   </section>
+
+  <!-- ===================== CONTEÚDOS RECENTES =====================
+       Preenchido automaticamente pelo gerador (scripts/gerar-conteudos.mjs).
+       Não edite à mão o trecho entre os marcadores. -->
+  <!-- CONTEUDOS:INICIO -->
+  <!-- CONTEUDOS:FIM -->
 
   <!-- ===================== CONTATO ===================== -->
   <section id="contato" aria-labelledby="t-contato">
@@ -709,6 +411,10 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
             <dd>Cálculo da inicial, liquidação de sentença, impugnação de cálculos, assistência técnica e parecer</dd>
           </div>
           <div>
+            <dt>Pagamento</dt>
+            <dd>Pix ou cartão de crédito em até 12x sem juros</dd>
+          </div>
+          <div>
             <dt>Atendimento</dt>
             <dd>Online, para processos de qualquer TRT<br>Base na Barra da Tijuca, Rio de Janeiro</dd>
           </div>
@@ -723,7 +429,7 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
   <div class="wrap">
     <div>
       <p>© <span id="ano">2026</span> André Calazans. OAB/RJ 171.150.</p>
-      <p><a href="blog/">Artigos</a></p>
+      <p><a href="conteudos/">Artigos e vídeos</a></p>
     </div>
     <div>
       <p>Conteúdo de caráter informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento CFOAB 205/2021. Não há promessa de resultado em qualquer serviço.</p>
@@ -736,6 +442,6 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.14-1.13l-.3-.17-3.14.82.84-3.06-.19-.31a8.14 8.14 0 0 1-1.24-4.34c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.19-8.16 8.19Zm4.48-6.13c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.47-.01-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
 </a>
 
-<script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

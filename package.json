@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gerar": "node scripts/gerar-conteudos.mjs"
+  }
+}
