@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=d477ec3aa4">
 <style>
   .painel{padding:clamp(2rem, 5vw, 3.25rem) 0 5rem}
   .painel h1{font-size:clamp(1.8rem, 3.4vw, 2.4rem);max-width:none;margin-bottom:.4rem}
@@ -225,7 +225,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../assets/js/supabase-config.js';
 import {
   TEMAS, TIPOS, escapeHtml, slugify, youtubeId, youtubeThumb, videoPlayerHtml,
   renderMarkdown, formatarData, minutosDeLeitura,
-} from '../assets/js/conteudo.js';
+} from '../assets/js/conteudo.js?v=d477ec3aa4';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const ACTIONS_URL = 'https://github.com/andreoliveiracalazans-alt/andre/actions/workflows/conteudos.yml';

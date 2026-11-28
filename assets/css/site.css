@@ -512,6 +512,7 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
 .faixa .curta{display:none}
 @media (max-width: 600px){
   .faixa{font-size:.86rem}
+  .faixa .wrap{gap:.5rem;flex-wrap:nowrap;min-height:38px}
   .faixa .longa{display:none}
   .faixa .curta{display:inline}
 }

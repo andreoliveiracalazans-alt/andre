@@ -20,6 +20,7 @@
 
 import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -98,19 +99,19 @@ function normalizar(lista) {
 
 // ----------------------------------------------------------------------------- moldes
 
-const ICONE_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.14-1.13l-.3-.17-3.14.82.84-3.06-.19-.31a8.14 8.14 0 0 1-1.24-4.34c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.19-8.16 8.19Zm4.48-6.13c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.47-.01-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>';
+const ICONE_WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.14-1.13l-.3-.17-3.14.82.84-3.06-.19-.31a8.14 8.14 0 0 1-1.24-4.34c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.19-8.16 8.19Zm4.48-6.13c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.47-.01-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>';
 
 const wa = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 const WA_ORCAMENTO = wa('Olá, André. Vim pelo site e gostaria de um orçamento de cálculo trabalhista no PJe-Calc.');
 const WA_PARCELA = wa('Olá, André. Vi no site o parcelamento em até 12x e gostaria de um orçamento de cálculo trabalhista no PJe-Calc.');
-const ICONE_CARTAO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
+const ICONE_CARTAO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
 
 const FAIXA = `<div class="faixa">
   <div class="wrap">
     ${ICONE_CARTAO}
     <span class="longa"><strong>Cálculos trabalhistas em até 12x sem juros</strong> no cartão de crédito, ou à vista no Pix.</span>
     <span class="curta"><strong>Até 12x sem juros</strong> no cartão</span>
-    <a href="${WA_PARCELA}" target="_blank" rel="noopener">Pedir orçamento →</a>
+    <a href="${WA_PARCELA}" target="_blank" rel="noopener"><span class="longa">Pedir orçamento</span><span class="curta">Orçamento</span> →</a>
   </div>
 </div>
 `;
@@ -155,7 +156,7 @@ ${FAIXA}
       <span>Cálculos trabalhistas no PJe-Calc</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span>Menu</span>
     </button>
     <nav class="menu" id="menu" aria-label="Menu principal">
@@ -447,6 +448,23 @@ ${urls.map(([loc, mod]) => `  <url><loc>${escapeHtml(loc)}</loc>${mod ? `<lastmo
 `;
 }
 
+// ----------------------------------------------------------------------------- versão dos arquivos
+// Os navegadores guardam o CSS e o JS por alguns minutos. Para que ninguém veja
+// uma página nova com o estilo antigo, cada página pede site.css?v=<versão>,
+// e a versão muda sozinha sempre que o conteúdo desses arquivos muda.
+
+const ARQUIVOS_VERSIONADOS = ['assets/css/site.css', 'assets/js/site.js', 'assets/js/conteudo.js'];
+
+async function versaoDosArquivos() {
+  const h = createHash('sha1');
+  for (const f of ARQUIVOS_VERSIONADOS) h.update(await readFile(path.join(RAIZ, f)));
+  return h.digest('hex').slice(0, 10);
+}
+
+function carimbar(html, versao) {
+  return html.replace(/(assets\/css\/site\.css|assets\/js\/site\.js|assets\/js\/conteudo\.js)(\?v=[0-9a-f]+)?/g, `$1?v=${versao}`);
+}
+
 // ----------------------------------------------------------------------------- gravação
 
 async function gravarSeMudou(arquivo, conteudo) {
@@ -459,15 +477,17 @@ async function gravarSeMudou(arquivo, conteudo) {
 
 async function main() {
   const itens = normalizar(await buscarConteudos());
+  const versao = await versaoDosArquivos();
+  const gravar = (arquivo, conteudo) => gravarSeMudou(arquivo, carimbar(conteudo, versao));
   const pasta = path.join(RAIZ, 'conteudos');
   const mudancas = [];
 
-  if (await gravarSeMudou(path.join(pasta, 'index.html'), paginaLista(itens))) mudancas.push('conteudos/index.html');
+  if (await gravar(path.join(pasta, 'index.html'), paginaLista(itens))) mudancas.push('conteudos/index.html');
 
   const slugs = new Set(itens.map((i) => i.slug));
   for (const item of itens) {
     const arq = path.join(pasta, item.slug, 'index.html');
-    if (await gravarSeMudou(arq, paginaItem(item, itens))) mudancas.push(`conteudos/${item.slug}/`);
+    if (await gravar(arq, paginaItem(item, itens))) mudancas.push(`conteudos/${item.slug}/`);
   }
   // remove páginas de conteúdos despublicados ou excluídos
   for (const ent of await readdir(pasta, { withFileTypes: true })) {
@@ -486,10 +506,12 @@ async function main() {
   const b = html.indexOf(fim);
   if (a === -1 || b === -1 || b < a) throw new Error('Marcadores CONTEUDOS não encontrados no index.html');
   const novoHome = html.slice(0, a + ini.length) + blocoHome(itens) + (itens.length ? '  ' : '\n  ') + html.slice(b);
-  if (await gravarSeMudou(home, novoHome)) mudancas.push('index.html');
+  if (await gravar(home, novoHome)) mudancas.push('index.html');
 
   if (await gravarSeMudou(path.join(RAIZ, 'sitemap.xml'), sitemap(itens))) mudancas.push('sitemap.xml');
-  if (await gravarSeMudou(path.join(RAIZ, '404.html'), pagina404(itens))) mudancas.push('404.html');
+  const admin = path.join(RAIZ, 'admin', 'index.html');
+  if (await gravar(admin, await readFile(admin, 'utf8'))) mudancas.push('admin/index.html');
+  if (await gravar(path.join(RAIZ, '404.html'), pagina404(itens))) mudancas.push('404.html');
 
   console.log(`${itens.length} conteúdo(s) publicado(s): ${itens.filter((i) => i.tipo === 'artigo').length} artigo(s), ${itens.filter((i) => i.tipo === 'video').length} vídeo(s).`);
   console.log(mudancas.length ? `Arquivos alterados:\n  ${mudancas.join('\n  ')}` : 'Nada mudou.');
