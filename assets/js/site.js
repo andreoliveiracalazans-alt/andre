@@ -66,6 +66,31 @@
     if (location.hash) peloEndereco();
   }
 
+  // Cartão do parcelamento: só no computador, depois de rolar metade da página,
+  // uma única vez por visitante (fica guardado no navegador).
+  var aviso = document.getElementById('aviso-parcela');
+  if (aviso && window.matchMedia && window.matchMedia('(min-width: 901px)').matches) {
+    var CHAVE = 'aviso-parcela-visto';
+    var jaVisto = false;
+    try { jaVisto = localStorage.getItem(CHAVE) === '1'; } catch (e) { jaVisto = false; }
+    if (!jaVisto) {
+      var esconder = function () { aviso.hidden = true; };
+      var aoRolar = function () {
+        var total = document.documentElement.scrollHeight - window.innerHeight;
+        if (total > 0 && window.scrollY / total >= 0.5) {
+          window.removeEventListener('scroll', aoRolar);
+          aviso.hidden = false;
+          aviso.classList.add('entrando');
+          try { localStorage.setItem(CHAVE, '1'); } catch (e) { /* navegador sem armazenamento */ }
+        }
+      };
+      window.addEventListener('scroll', aoRolar, { passive: true });
+      aviso.querySelector('.aviso-fechar').addEventListener('click', esconder);
+      aviso.querySelector('[data-aviso-cta]').addEventListener('click', esconder);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') esconder(); });
+    }
+  }
+
   // Copiar link do conteúdo
   var copiar = document.querySelector('[data-copiar]');
   if (copiar && navigator.clipboard) {

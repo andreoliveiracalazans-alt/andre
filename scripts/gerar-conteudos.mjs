@@ -102,6 +102,18 @@ const ICONE_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
 
 const wa = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 const WA_ORCAMENTO = wa('Olá, André. Vim pelo site e gostaria de um orçamento de cálculo trabalhista no PJe-Calc.');
+const WA_PARCELA = wa('Olá, André. Vi no site o parcelamento em até 12x e gostaria de um orçamento de cálculo trabalhista no PJe-Calc.');
+const ICONE_CARTAO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
+
+const FAIXA = `<div class="faixa">
+  <div class="wrap">
+    ${ICONE_CARTAO}
+    <span class="longa"><strong>Cálculos trabalhistas em até 12x sem juros</strong> no cartão de crédito, ou à vista no Pix.</span>
+    <span class="curta"><strong>Até 12x sem juros</strong> no cartão</span>
+    <a href="${WA_PARCELA}" target="_blank" rel="noopener">Pedir orçamento →</a>
+  </div>
+</div>
+`;
 
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
@@ -135,6 +147,7 @@ ${extraHead}
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
+${FAIXA}
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="${prefixo}">
@@ -177,6 +190,19 @@ function rodapeHtml(prefixo) {
 <a class="wa-flutuante" href="${WA_ORCAMENTO}" target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp">
   ${ICONE_WA}
 </a>
+
+<a class="barra-celular" href="${WA_ORCAMENTO}" target="_blank" rel="noopener">
+  ${ICONE_WA}
+  <span><strong>Pedir orçamento pelo WhatsApp</strong><small>Pix ou até 12x sem juros no cartão</small></span>
+</a>
+
+<aside class="aviso-parcela" id="aviso-parcela" aria-label="Parcelamento" hidden>
+  <button type="button" class="aviso-fechar" aria-label="Fechar aviso">×</button>
+  <p class="rotulo-aviso">Pagamento facilitado</p>
+  <p class="titulo-aviso">Parcele seu cálculo em até 12x sem juros</p>
+  <p>Inicial, liquidação, impugnação e assistência técnica. Orçamento por escrito antes de começar; pagamento no Pix ou no cartão.</p>
+  <a class="btn btn-primary btn-sm" href="${WA_PARCELA}" target="_blank" rel="noopener" data-aviso-cta>${ICONE_WA} Pedir orçamento</a>
+</aside>
 
 <script src="${prefixo}assets/js/site.js" defer></script>
 </body>

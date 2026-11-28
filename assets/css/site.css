@@ -497,3 +497,71 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var
   .leitura-grid{grid-template-columns:minmax(0,1fr)}
   .lateral{display:none}
 }
+
+/* ==========================================================================
+   Destaque do parcelamento
+   ========================================================================== */
+
+/* faixa no topo */
+.faixa{background:var(--verde-escuro);color:#E7F0EA;font-size:.92rem;line-height:1.35}
+.faixa .wrap{display:flex;align-items:center;justify-content:center;gap:.6rem 1.1rem;flex-wrap:wrap;min-height:40px;padding-top:.45rem;padding-bottom:.45rem;text-align:center}
+.faixa svg{width:20px;height:20px;flex-shrink:0;color:#9FD3B5}
+.faixa strong{color:var(--branco);font-weight:650}
+.faixa a{color:var(--branco);font-weight:650;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.faixa a:hover{text-decoration-thickness:2px}
+.faixa .curta{display:none}
+@media (max-width: 600px){
+  .faixa{font-size:.86rem}
+  .faixa .longa{display:none}
+  .faixa .curta{display:inline}
+}
+
+/* aviso sob os botões de serviço */
+.servico-acao{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.parcela-nota{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--verde);font-weight:600}
+.parcela-nota svg{width:18px;height:18px;flex-shrink:0}
+
+/* barra fixa no celular (substitui o botão redondo do WhatsApp) */
+.barra-celular{display:none}
+@media (max-width: 600px){
+  .wa-flutuante{display:none}
+  body{padding-bottom:68px}
+  .barra-celular{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;align-items:center;justify-content:center;gap:.65rem;
+    min-height:60px;padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));
+    background:var(--verde);color:var(--branco);text-decoration:none;
+    box-shadow:0 -8px 24px -10px rgba(19,58,45,.55);
+  }
+  .barra-celular svg{width:24px;height:24px;flex-shrink:0}
+  .barra-celular span{display:flex;flex-direction:column;line-height:1.2}
+  .barra-celular strong{font-size:1rem;font-weight:650}
+  .barra-celular small{font-size:.82rem;color:#CFE6D8}
+}
+
+/* cartão discreto no canto (só no computador) */
+.aviso-parcela{
+  position:fixed;left:1.25rem;bottom:1.25rem;z-index:45;width:min(330px, calc(100vw - 2.5rem));
+  background:var(--branco);border:1px solid var(--linha);border-top:3px solid var(--verde);
+  box-shadow:0 20px 40px -18px rgba(23,32,29,.45);padding:1.15rem 1.25rem 1.2rem;
+}
+.aviso-parcela[hidden]{display:none}
+.aviso-parcela .rotulo-aviso{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--verde);margin:0 0 .4rem}
+.aviso-parcela .titulo-aviso{font-size:1.18rem;font-stretch:88%;font-weight:680;line-height:1.25;color:var(--tinta);margin:0 1.5rem .45rem 0}
+.aviso-parcela p{font-size:.92rem;color:var(--grafite);line-height:1.45;margin:0 0 .9rem}
+.aviso-parcela .btn{width:100%}
+.aviso-fechar{
+  position:absolute;top:.55rem;right:.55rem;width:32px;height:32px;border:0;border-radius:50%;
+  background:transparent;color:var(--grafite);cursor:pointer;font-size:1.35rem;line-height:1;
+}
+.aviso-fechar:hover{background:var(--faixa);color:var(--tinta)}
+@media (prefers-reduced-motion: no-preference){
+  .aviso-parcela.entrando{animation:sobe .28s ease-out}
+}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width: 900px){
+  .aviso-parcela{display:none !important}
+}
+@media print{
+  .faixa,.barra-celular,.aviso-parcela{display:none !important}
+}
